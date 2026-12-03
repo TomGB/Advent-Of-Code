@@ -6,7 +6,7 @@ const processRawInput = (input) => {
 };
 
 const solve = (grid) => {
-    debug(grid);
+    debug(grid.map((x) => x.join("")));
 
     let count = 0;
 
@@ -17,60 +17,72 @@ const solve = (grid) => {
             const character = line[characterX];
 
             if (character == "#") {
-                for (
-                    let nextLineIndex = characterY;
-                    nextLineIndex < grid.length;
-                    nextLineIndex++
-                ) {
+                for (let p2Y = characterY; p2Y < grid.length; p2Y++) {
                     const startingPoint =
-                        nextLineIndex == characterY ? characterX + 1 : 0;
-                    for (
-                        let nextCharacterIndex = startingPoint;
-                        nextCharacterIndex < line.length;
-                        nextCharacterIndex++
-                    ) {
-                        const nextCharacter =
-                            grid[nextLineIndex][nextCharacterIndex];
+                        p2Y == characterY ? characterX + 1 : 0;
+                    for (let p2X = startingPoint; p2X < line.length; p2X++) {
+                        const nextCharacter = grid[p2Y][p2X];
+
+                        const p1 = {
+                            X: characterX,
+                            Y: characterY,
+                        };
+                        const p2 = {
+                            X: p2X,
+                            Y: p2Y,
+                        };
 
                         if (nextCharacter == "#") {
-                            const boxSizeX = nextCharacterIndex - characterX;
-                            const boxSizeY = nextLineIndex - characterY;
+                            debug("FOUND");
+                            const boxSizeX = p2X - characterX;
+                            const boxSizeY = p2Y - characterY;
 
-                            debug("boxSizeX", boxSizeX);
-                            debug("boxSizeY", boxSizeY);
+                            const p1 = {
+                                X: characterX,
+                                Y: characterY,
+                            };
+                            const p2 = {
+                                X: p2X,
+                                Y: p2Y,
+                            };
+                            const p3 = {
+                                X: characterX + boxSizeY,
+                                Y: characterY - boxSizeX,
+                            };
+                            const p4 = {
+                                X: p2X + boxSizeY,
+                                Y: p2Y - boxSizeX,
+                            };
 
                             if (
-                                boxSizeX + characterY < grid.length &&
-                                boxSizeX + characterY >= 0 &&
-                                boxSizeY + characterX < grid.length &&
-                                boxSizeY + characterX >= 0 &&
-                                boxSizeY + characterY < grid.length &&
-                                boxSizeY + characterY >= 0 &&
-                                characterX + boxSizeX < grid.length &&
-                                characterX + boxSizeX >= 0
+                                p3.X < grid.length &&
+                                p3.X >= 0 &&
+                                p3.Y < grid.length &&
+                                p3.Y >= 0 &&
+                                p4.X < grid.length &&
+                                p4.X >= 0 &&
+                                p4.Y < grid.length &&
+                                p4.Y >= 0 &&
+                                boxSizeX <= 0
                             ) {
-                                const p1 = { X: characterX, Y: characterY };
-                                const p2 = {
-                                    X: nextLineIndex,
-                                    Y: nextCharacterIndex,
-                                };
-                                const p3 = {
-                                    X: characterX + boxSizeX,
-                                    Y: characterY + boxSizeY,
-                                };
-                                const p4 = {
-                                    X: characterX + boxSizeY,
-                                    Y: characterY + boxSizeX,
-                                };
-                                debug({ p1, p2, p3, p4 });
                                 if (
-                                    grid[boxSizeX + characterY][
-                                        boxSizeY + characterX
-                                    ] == "#" &&
-                                    grid[boxSizeY + characterY][
-                                        characterX + boxSizeX
-                                    ] == "#"
+                                    grid[p3.Y][p3.X] == "#" &&
+                                    grid[p4.Y][p4.X] == "#"
                                 ) {
+                                    debug(
+                                        grid.map((x) => x.join("")).join("\n"),
+                                    );
+
+                                    debug("boxSizeX", boxSizeX);
+                                    debug("boxSizeY", boxSizeY);
+
+                                    debug({
+                                        p1,
+                                        p2,
+                                        p3,
+                                        p4,
+                                    });
+
                                     count++;
                                 }
                             }
